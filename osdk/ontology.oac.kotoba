@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2630
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.commsdevicemanufacture.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2630")
+  (:iri-base "https://itonami.cloud/ns/comms-device-manufacture#")
+
+  (class :comms-device-manufacture/DeviceUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:comms-device-manufacture/DomainGovernedArtifact])
+    (:primary-key :comms-device-manufacture/entityId)
+    (:required [:comms-device-manufacture/entityId :comms-device-manufacture/serialNumber :comms-device-manufacture/modelCode :comms-device-manufacture/intakeTimestamp :comms-device-manufacture/assemblyStage :comms-device-manufacture/defectCount])
+    (:invariant "A DeviceUnit must transition through assembly stages (intake → bonding → screening → packaging) in strict order; no stage may be skipped or")
+    (:meaning "governor"))
+
+  (class :comms-device-manufacture/RadioApprovalEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:comms-device-manufacture/DomainGovernedArtifact])
+    (:primary-key :comms-device-manufacture/entityId)
+    (:required [:comms-device-manufacture/entityId :comms-device-manufacture/jurisdiction :comms-device-manufacture/approvalNumber :comms-device-manufacture/evidenceUrl :comms-device-manufacture/verificationTimestamp :comms-device-manufacture/isVerified])
+    (:invariant "Every RadioConformityCertificate must be backed by at least one verified RadioApprovalEvidence record per jurisdiction; issuance is blocked")
+    (:meaning "audit-ledger"))
+
+  (class :comms-device-manufacture/DisplayBondingPress
+    (:extends [:kotoba/Resource])
+    (:implements [:comms-device-manufacture/DomainGovernedArtifact])
+    (:primary-key :comms-device-manufacture/entityId)
+    (:required [:comms-device-manufacture/entityId :comms-device-manufacture/cellIdentifier :comms-device-manufacture/pressForceN :comms-device-manufacture/laminationTempC :comms-device-manufacture/cycleTimeMs :comms-device-manufacture/isCalibrated])
+    (:invariant "A DisplayBondingPress must have a converged PhysicsSimulationRun with convergenceError below 0.01 before it can be marked isCalibrated; unca")
+    (:meaning "safety-invariant"))
+
+  (class :comms-device-manufacture/EndOfLineScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:comms-device-manufacture/DomainGovernedArtifact])
+    (:primary-key :comms-device-manufacture/entityId)
+    (:required [:comms-device-manufacture/entityId :comms-device-manufacture/screeningTimestamp :comms-device-manufacture/defectCategory :comms-device-manufacture/screeningResult :comms-device-manufacture/operatorId :comms-device-manufacture/reworkCount])
+    (:invariant "A DeviceUnit cannot proceed to certificate issuance unless its EndOfLineScreening result is 'pass' and defectCount is zero, or reworkCount h")
+    (:meaning "quality-gate"))
+
+  (class :comms-device-manufacture/RadioConformityCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:comms-device-manufacture/DomainGovernedArtifact])
+    (:primary-key :comms-device-manufacture/entityId)
+    (:required [:comms-device-manufacture/entityId :comms-device-manufacture/certificateNumber :comms-device-manufacture/issuanceTimestamp :comms-device-manufacture/issuingAuthority :comms-device-manufacture/validityPeriodDays :comms-device-manufacture/isActive])
+    (:invariant "The commsdevice-governor must enforce that all actionTypes targeting a given ObjectType are executed within the supervised superstep loop, w")
+    (:meaning "governor"))
+
+  (class :comms-device-manufacture/PhysicsSimulationRun
+    (:extends [:kotoba/Resource])
+    (:implements [:comms-device-manufacture/DomainGovernedArtifact])
+    (:primary-key :comms-device-manufacture/entityId)
+    (:required [:comms-device-manufacture/entityId :comms-device-manufacture/simulationTimestamp :comms-device-manufacture/totalSteps :comms-device-manufacture/peakBondingForceN :comms-device-manufacture/convergenceError :comms-device-manufacture/isConverged])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A time-stepped physics simulation of the display-module OCA lamination press, used to verify bonding-cell parameters before production."))
+
+  (relation :comms-device-manufacture/deviceUnitHasEvidence
+    (:from :comms-device-manufacture/DeviceUnit)
+    (:to :comms-device-manufacture/RadioApprovalEvidence)
+    (:foreign-key :comms-device-manufacture/entityId))
+
+  (relation :comms-device-manufacture/deviceUnitScreenedAt
+    (:from :comms-device-manufacture/DeviceUnit)
+    (:to :comms-device-manufacture/EndOfLineScreening)
+    (:foreign-key :comms-device-manufacture/entityId))
+
+  (relation :comms-device-manufacture/deviceUnitCertifiedBy
+    (:from :comms-device-manufacture/DeviceUnit)
+    (:to :comms-device-manufacture/RadioConformityCertificate)
+    (:foreign-key :comms-device-manufacture/entityId))
+
+  (relation :comms-device-manufacture/displayBondingPressSimulatedBy
+    (:from :comms-device-manufacture/DisplayBondingPress)
+    (:to :comms-device-manufacture/PhysicsSimulationRun)
+    (:foreign-key :comms-device-manufacture/entityId))
+
+  (relation :comms-device-manufacture/radioApprovalEvidenceVerifiedBy
+    (:from :comms-device-manufacture/RadioApprovalEvidence)
+    (:to :comms-device-manufacture/RadioConformityCertificate)
+    (:foreign-key :comms-device-manufacture/entityId))
+
+  (action :comms-device-manufacture/register-device-unit
+    (:target :comms-device-manufacture/DeviceUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new smartphone or handset unit at the assembly line intake, assigning a serial number and setting the initial assembly stage."))
+
+  (action :comms-device-manufacture/verify-radio-evidence
+    (:target :comms-device-manufacture/RadioApprovalEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify a jurisdiction-specific radio-type-approval evidence checklist (Giteki, RED, or FCC) and mark the evidence as verified or flagged for review."))
+
+  (action :comms-device-manufacture/run-bonding-simulation
+    (:target :comms-device-manufacture/PhysicsSimulationRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a time-stepped physics simulation of the OCA lamination press for a display-bonding-cell, recording convergence and peak force metrics."))
+
+  (action :comms-device-manufacture/perform-end-of-line-screening
+    (:target :comms-device-manufacture/EndOfLineScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute an end-of-line quality screening pass on a device unit, recording defect categories and determining pass, fail, or rework outcome."))
+
+  (action :comms-device-manufacture/issue-conformity-certificate
+    (:target :comms-device-manufacture/RadioConformityCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a radio-conformity certificate for a device unit after all evidence checks and end-of-line screening have been completed successfully."))
+
+  (action :comms-device-manufacture/calibrate-bonding-press
+    (:target :comms-device-manufacture/DisplayBondingPress)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run calibration verification on a robot display-bonding-cell press, updating calibration status and recording force and temperature parameters."))
+
+)
