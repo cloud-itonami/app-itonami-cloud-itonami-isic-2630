@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeviceUnit } from './DeviceUnit.js';
-import type { RadioApprovalEvidence } from './RadioApprovalEvidence.js';
+import type { Isic2630SchemeEntry } from './Isic2630SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RadioConformityCertificate {
+export namespace Isic2630Receipt {
   export type PropertyKeys =
-    | 'certificateNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'issuanceTimestamp'
-    | 'issuingAuthority'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validityPeriodDays';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly deviceUnit: $SingleLinkAccessor<DeviceUnit>;
-    readonly radioApprovalEvidence: $SingleLinkAccessor<RadioApprovalEvidence>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2630SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificateNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificateNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace RadioConformityCertificate {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,21 +70,39 @@ export namespace RadioConformityCertificate {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuanceTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly issuanceTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,41 +118,41 @@ export namespace RadioConformityCertificate {
     /**
      *   property status: active
      *
-     *   display name: 'ValidityPeriodDays'
+     *   display name: 'VerifiedAt'
      */
-    readonly validityPeriodDays: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RadioConformityCertificate, RadioConformityCertificate.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2630Receipt, Isic2630Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RadioConformityCertificate.Props = keyof RadioConformityCertificate.Props,
-  > = $Osdk.Instance<RadioConformityCertificate, OPTIONS, K>;
+    K extends keyof Isic2630Receipt.Props = keyof Isic2630Receipt.Props,
+  > = $Osdk.Instance<Isic2630Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RadioConformityCertificate.Props = keyof RadioConformityCertificate.Props,
+    K extends keyof Isic2630Receipt.Props = keyof Isic2630Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RadioConformityCertificate extends $ObjectTypeDefinition {
+export interface Isic2630Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RadioConformityCertificate';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2630Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RadioConformityCertificate.ObjectSet;
-    props: RadioConformityCertificate.Props;
-    linksType: RadioConformityCertificate.Links;
-    strictProps: RadioConformityCertificate.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RadioConformityCertificate';
-    description: 'A finalized radio-conformity certificate issued for a device unit after all evidence checks and screening have passed.';
-    displayName: 'Radio Conformity Certificate';
+    objectSet: Isic2630Receipt.ObjectSet;
+    props: Isic2630Receipt.Props;
+    linksType: Isic2630Receipt.Links;
+    strictProps: Isic2630Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2630Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2630.';
+    displayName: 'ISIC-2630 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface RadioConformityCertificate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deviceUnit: $ObjectMetadata.Link<DeviceUnit, false>;
-      radioApprovalEvidence: $ObjectMetadata.Link<RadioApprovalEvidence, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2630SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificateNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      certificateNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface RadioConformityCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,21 +205,39 @@ export interface RadioConformityCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuanceTimestamp'
+       *   display name: 'ReceiptId'
        */
-      issuanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'RepositoryAnchorId'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,25 +253,25 @@ export interface RadioConformityCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidityPeriodDays'
+       *   display name: 'VerifiedAt'
        */
-      validityPeriodDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RadioConformityCertificate';
+    rid: 'ri.Isic2630Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RadioConformityCertificate = {
+export const Isic2630Receipt = {
   type: 'object',
-  apiName: 'RadioConformityCertificate',
+  apiName: 'Isic2630Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RadioConformityCertificate',
+    rid: 'ri.Isic2630Receipt',
   },
-} satisfies RadioConformityCertificate & { internalDoNotUseMetadata: { rid: string } } as RadioConformityCertificate;
+} satisfies Isic2630Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2630Receipt;

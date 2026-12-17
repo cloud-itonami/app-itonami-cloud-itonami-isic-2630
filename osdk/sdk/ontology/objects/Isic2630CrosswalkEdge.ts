@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DisplayBondingPress } from './DisplayBondingPress.js';
+import type { Isic2630ConceptNode } from './Isic2630ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysicsSimulationRun {
+export namespace Isic2630CrosswalkEdge {
   export type PropertyKeys =
-    | 'convergenceError'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConverged'
-    | 'peakBondingForceN'
-    | 'simulationTimestamp'
-    | 'totalSteps'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly displayBondingPress: $SingleLinkAccessor<DisplayBondingPress>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2630ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConvergenceError'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly convergenceError: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace PhysicsSimulationRun {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace PhysicsSimulationRun {
     /**
      *   property status: active
      *
-     *   display name: 'IsConverged'
+     *   display name: 'MappingRelation'
      */
-    readonly isConverged: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PeakBondingForceN'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly peakBondingForceN: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SimulationTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly simulationTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalSteps'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalSteps: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace PhysicsSimulationRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysicsSimulationRun, PhysicsSimulationRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2630CrosswalkEdge, Isic2630CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsSimulationRun.Props = keyof PhysicsSimulationRun.Props,
-  > = $Osdk.Instance<PhysicsSimulationRun, OPTIONS, K>;
+    K extends keyof Isic2630CrosswalkEdge.Props = keyof Isic2630CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2630CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsSimulationRun.Props = keyof PhysicsSimulationRun.Props,
+    K extends keyof Isic2630CrosswalkEdge.Props = keyof Isic2630CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysicsSimulationRun extends $ObjectTypeDefinition {
+export interface Isic2630CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysicsSimulationRun';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2630CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysicsSimulationRun.ObjectSet;
-    props: PhysicsSimulationRun.Props;
-    linksType: PhysicsSimulationRun.Links;
-    strictProps: PhysicsSimulationRun.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhysicsSimulationRun';
-    description: 'A time-stepped physics simulation of the display-module OCA lamination press, used to verify bonding-cell parameters before production.';
-    displayName: 'Physics Simulation Run';
+    objectSet: Isic2630CrosswalkEdge.ObjectSet;
+    props: Isic2630CrosswalkEdge.Props;
+    linksType: Isic2630CrosswalkEdge.Links;
+    strictProps: Isic2630CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2630CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2630 concepts to external registries.';
+    displayName: 'ISIC-2630 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface PhysicsSimulationRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      displayBondingPress: $ObjectMetadata.Link<DisplayBondingPress, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2630ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConvergenceError'
+       *   display name: 'CanonicalTargetId'
        */
-      convergenceError: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface PhysicsSimulationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface PhysicsSimulationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConverged'
+       *   display name: 'MappingRelation'
        */
-      isConverged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PeakBondingForceN'
+       *   display name: 'OntologyVerificationState'
        */
-      peakBondingForceN: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SimulationTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      simulationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalSteps'
+       *   display name: 'TargetConceptCode'
        */
-      totalSteps: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface PhysicsSimulationRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysicsSimulationRun';
+    rid: 'ri.Isic2630CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysicsSimulationRun = {
+export const Isic2630CrosswalkEdge = {
   type: 'object',
-  apiName: 'PhysicsSimulationRun',
+  apiName: 'Isic2630CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysicsSimulationRun',
+    rid: 'ri.Isic2630CrosswalkEdge',
   },
-} satisfies PhysicsSimulationRun & { internalDoNotUseMetadata: { rid: string } } as PhysicsSimulationRun;
+} satisfies Isic2630CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2630CrosswalkEdge;
