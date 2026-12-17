@@ -1,23 +1,16 @@
-export {
-  calibrateBondingPress,
-  issueConformityCertificate,
-  performEndOfLineScreening,
-  registerDeviceUnit,
-  runBondingSimulation,
-  verifyRadioEvidence,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DeviceUnit,
-  DisplayBondingPress,
-  EndOfLineScreening,
-  PhysicsSimulationRun,
-  RadioApprovalEvidence,
-  RadioConformityCertificate,
+  RepositoryAnchor,
+  Isic2630ConceptNode,
+  Isic2630CrosswalkEdge,
+  Isic2630Receipt,
+  Isic2630SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
